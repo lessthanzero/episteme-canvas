@@ -1,6 +1,6 @@
 {
   "name": "episteme-canvas",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Human-Agent Epistemic Steering & Telemetry Canvas — Framework-agnostic interactive decision DAG, confidence bounds, and real-time trajectory steering for multi-agent systems",
   "author": "Alexander Katin",
   "license": "MIT",

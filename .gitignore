@@ -11,3 +11,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Episteme Engine artifacts & private ledgers (never commit)
+data/local/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+.pytest_cache/

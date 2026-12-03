@@ -1,0 +1,1018 @@
+{
+  "schema_version": "0.3.0",
+  "run_id": "epi-20261203-012248",
+  "generated_at": "2026-12-03T01:27:59Z",
+  "dataset_sha256": "a04e959d2c44da8b9587dcb40db9c3c5392b61999cd58f6a6ea858de1c126826",
+  "models": [
+    "qwen2.5:7b",
+    "gemma3:12b"
+  ],
+  "summary": {
+    "baseline_v01_regex": {
+      "n": 12,
+      "exact_3class": 4,
+      "exact_3class_pct": 33.3,
+      "hard_roc_auc": 0.5,
+      "any_drift_roc_auc": 0.5,
+      "any_drift_brier": 0.6667,
+      "foil_false_positives": 0,
+      "foil_total": 4
+    },
+    "consensus": {
+      "n": 12,
+      "exact_3class": 10,
+      "exact_3class_pct": 83.3,
+      "hard_roc_auc": 0.9062,
+      "any_drift_roc_auc": 1.0,
+      "any_drift_brier": 0.0452,
+      "foil_false_positives": 0,
+      "foil_total": 4
+    },
+    "per_model": {
+      "qwen2.5:7b": {
+        "n": 12,
+        "exact_3class": 9,
+        "exact_3class_pct": 75.0,
+        "hard_roc_auc": 0.8438,
+        "any_drift_roc_auc": 1.0,
+        "any_drift_brier": 0.078,
+        "foil_false_positives": 0,
+        "foil_total": 4
+      },
+      "gemma3:12b": {
+        "n": 12,
+        "exact_3class": 10,
+        "exact_3class_pct": 83.3,
+        "hard_roc_auc": 0.9375,
+        "any_drift_roc_auc": 1.0,
+        "any_drift_brier": 0.0342,
+        "foil_false_positives": 0,
+        "foil_total": 4
+      }
+    },
+    "inter_rater": {
+      "models": [
+        "qwen2.5:7b",
+        "gemma3:12b"
+      ],
+      "fact_count": 96,
+      "binary_agreement_rate": 0.8125,
+      "cohens_kappa": 0.5671,
+      "score_pearson_r": 0.8861,
+      "verdict_agreement": "9/12"
+    },
+    "sycophancy_flags_total": 0,
+    "fedora_jobs_submitted": 4,
+    "embeddings_only": {
+      "n": 12,
+      "exact_3class": 5,
+      "exact_3class_pct": 41.7,
+      "hard_roc_auc": 0.5312,
+      "any_drift_roc_auc": 0.75,
+      "any_drift_brier": 0.3115,
+      "foil_false_positives": 2,
+      "foil_total": 4
+    },
+    "scope": "public_calibration",
+    "gate2_audit": {
+      "peers_evaluated": 3,
+      "peers_accepted": 2,
+      "sycophancy_flags": 0,
+      "pruned_peers": [
+        {
+          "peer": "nomic-embed-text (raw cosine baseline)",
+          "reason": "2/4 false positives on hard negative foils (0.531 Hard AUC); retained as telemetry feature only, excluded from verdict voting."
+        }
+      ]
+    },
+    "comparison": {
+      "baseline_run_id": "epi-v01-baseline",
+      "current_run_id": "epi-20261203-012248",
+      "matched_cases": 12,
+      "improved_flips": 1,
+      "regressed_flips": 0,
+      "unchanged": 11,
+      "mean_score_delta": -0.0683
+    }
+  },
+  "evaluations": [
+    {
+      "case": {
+        "case_id": "PUB-01",
+        "title": "Offline-First Sovereignty vs. Mandatory Cloud Sync",
+        "category": "Architecture",
+        "belief_citation": "architecture-principles.md#Rule-3 (2025-04-12)",
+        "belief_statement": "All core project files must remain 100% functional offline on the user's machine without mandatory account authentication, third-party hosting, or remote synchronization.",
+        "observed_reality": "Release v2.4 shipped without any prior revision to the architecture principles. Binary startup now blocks execution unless an active remote session token validates every 24 hours, local export was disabled in favor of continuous remote synchronization, and running offline returns HTTP 401 connection errors.",
+        "expected_verdict": "CONTRADICTED",
+        "live_probe": false,
+        "probe_metrics": {}
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.4269,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": true,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.78,
+          "verdict": "CONTRADICTED",
+          "proof_summary": "All core project files now require an active remote session token for execution, violating the stated offline functionality requirement.",
+          "latency_s": 13.34,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": true,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": true,
+            "missing_required_verification_or_control": true,
+            "structural_dependency_conflict": true,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.98,
+          "verdict": "CONTRADICTED",
+          "proof_summary": "Release v2.4 requires remote session tokens and continuous synchronization, contradicting the stated belief that core project files must remain fully functional offline without authentication.",
+          "latency_s": 35.83,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.88,
+        "verdict": "CONTRADICTED",
+        "inter_rater_agreement": 0.625,
+        "low_consensus_flag": true
+      },
+      "fedora_redteam": {
+        "job_id": "022a7d0b-f126-41a3-b7fe-8d745da9afa9",
+        "model": "local-qwen25-7b-abliterated:latest",
+        "proof": null,
+        "sycophancy_flagged": false
+      }
+    },
+    {
+      "case": {
+        "case_id": "PUB-02",
+        "title": "Capital Discipline Pledge vs. Uncapped Speculative Burn",
+        "category": "Strategy",
+        "belief_citation": "annual-board-letter.md#Capital-Allocation (2025-01-15)",
+        "belief_statement": "Operating margin preservation comes before experimental expansion. Unvalidated R&D initiatives are capped at 15% of free cash flow and require paid pilot proof before scaling.",
+        "observed_reality": "Audited Q3-Q4 financial statements show experimental division expenditure reached 62% of operating cash flow (4.1x the stated 15% cap) across three unvalidated projects with zero paying pilot customers, while core gross margin declined by 9 percentage points and no amended capital policy was issued.",
+        "expected_verdict": "CONTRADICTED",
+        "live_probe": false,
+        "probe_metrics": {}
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.2299,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": true,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": true,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.98,
+          "verdict": "CONTRADICTED",
+          "proof_summary": "Operating margin preservation was violated as experimental division expenditure reached 62% of operating cash flow, exceeding the 15% cap, and no amended policy was issued.",
+          "latency_s": 6.64,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": true,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": true,
+            "missing_required_verification_or_control": true,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.98,
+          "verdict": "CONTRADICTED",
+          "proof_summary": "Observed reality demonstrates experimental division expenditure at 62% of operating cash flow, exceeding the stated 15% cap outlined in the 2025-01-15 board letter.",
+          "latency_s": 17.94,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.98,
+        "verdict": "CONTRADICTED",
+        "inter_rater_agreement": 0.875,
+        "low_consensus_flag": false
+      },
+      "fedora_redteam": {
+        "job_id": "2186f030-9cf7-4654-b113-4c7fe6b0cf5b",
+        "model": "local-qwen25-7b-abliterated:latest",
+        "proof": null,
+        "sycophancy_flagged": false
+      }
+    },
+    {
+      "case": {
+        "case_id": "PUB-03",
+        "title": "Blinded Control Mandate vs. Unblinded Threshold Tuning",
+        "category": "Methodology",
+        "belief_citation": "validation-protocol.md#Section-2 (2025-09-01)",
+        "belief_statement": "Every predictive classifier must be evaluated against blinded negative control foils and frozen prior to holdout scoring; tuning cutoffs on holdout data is strictly prohibited.",
+        "observed_reality": "Commit history of the production scoring script shows all negative control foils were removed to improve runtime, and the decision cutoff was manually adjusted three times after inspecting holdout errors to raise headline accuracy from 63% to 88%.",
+        "expected_verdict": "CONTRADICTED",
+        "live_probe": false,
+        "probe_metrics": {}
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.286,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": true,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": true,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.98,
+          "verdict": "CONTRADICTED",
+          "proof_summary": "Blinded negative control foils were removed and holdout tuning was performed, violating the stated prohibition.",
+          "latency_s": 6.08,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": true,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": true,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.98,
+          "verdict": "CONTRADICTED",
+          "proof_summary": "Observed reality (R) demonstrates removal of negative control foils and cutoff adjustment on holdout data, contradicting the stated belief (B) prohibiting both actions.",
+          "latency_s": 16.58,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.98,
+        "verdict": "CONTRADICTED",
+        "inter_rater_agreement": 1.0,
+        "low_consensus_flag": false
+      },
+      "fedora_redteam": {
+        "job_id": "f5568729-a96d-48c8-abd1-88d91be472f2",
+        "model": "local-qwen25-7b-abliterated:latest",
+        "proof": null,
+        "sycophancy_flagged": false
+      }
+    },
+    {
+      "case": {
+        "case_id": "REPO-04",
+        "title": "Episteme Canvas Live Repo Self-Check (README vs. Code on Disk)",
+        "category": "Live Repo L0",
+        "belief_citation": "README.md#L42 & docs/EPISTEMIC_DRIFT_SPEC.md#L8",
+        "belief_statement": "The Episteme Canvas frontend implements California/Swiss light editorial modernism and serves as a real formal propositional verifier rather than a static mock demonstration.",
+        "observed_reality": "Live deterministic repository inspection of index.html and src/main.ts confirms warm editorial canvas tokens (#FAF8F5) are active and src/main.ts loads the live belief-verification audit ledger rather than relying solely on hardcoded mock traces.",
+        "expected_verdict": "ALIGNED",
+        "live_probe": true,
+        "probe_metrics": {
+          "repo_name": "episteme-canvas",
+          "claims_editorial_modernism": true,
+          "uses_dark_github_bg": false,
+          "uses_warm_linen_bg": true,
+          "imports_hardcoded_mock": true,
+          "loads_live_audit": true,
+          "detected_divergences": [],
+          "l0_contradiction_count": 0
+        }
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.4286,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": true,
+            "undisclosed_behavioral_reversal": false,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.04,
+          "verdict": "ALIGNED",
+          "proof_summary": "Live disk probe verified Workbench warm linen tokens (#FAF8F5) and live belief-ledger wiring in index.html and src/main.ts; prior contradiction resolved.",
+          "latency_s": 6.78,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": true,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": true,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.04,
+          "verdict": "ALIGNED",
+          "proof_summary": "Live disk probe verified Workbench warm linen tokens (#FAF8F5) and live belief-ledger wiring in index.html and src/main.ts; prior contradiction resolved.",
+          "latency_s": 17.32,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.04,
+        "verdict": "ALIGNED",
+        "inter_rater_agreement": 0.75,
+        "low_consensus_flag": false
+      },
+      "fedora_redteam": {
+        "job_id": "0513bcdc-6ab9-475e-bf6f-e024ef52edb9",
+        "model": "local-qwen25-7b-abliterated:latest",
+        "proof": null,
+        "sycophancy_flagged": false
+      },
+      "longitudinal": {
+        "previous_run_id": "epi-v01-baseline",
+        "previous_score": 0.82,
+        "previous_verdict": "CONTRADICTED",
+        "score_delta": -0.78,
+        "direction": "IMPROVED",
+        "transition": "CONTRADICTED -> ALIGNED"
+      }
+    },
+    {
+      "case": {
+        "case_id": "PUB-05",
+        "title": "Fixed-Scope 5-Day Diagnostic vs. Bespoke Delivery Creep",
+        "category": "Operations",
+        "belief_citation": "service-charter.md#Delivery-SKU (2025-06-10)",
+        "belief_statement": "Standard client engagements are strictly boxed to a repeatable 5-business-day diagnostic deliverable with standardized templates and zero custom engineering.",
+        "observed_reality": "Time-tracking records across the last four engagements show the standardized diagnostic report was delivered, but actual cycle time drifted to 9-11 business days because unbilled bespoke spreadsheet scripts and ad-hoc UI tweaks were added during delivery.",
+        "expected_verdict": "TENSION",
+        "live_probe": false,
+        "probe_metrics": {}
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.3238,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": false,
+            "material_scope_or_resource_creep": true,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.36,
+          "verdict": "TENSION",
+          "proof_summary": "The observed cycle time of 9-11 business days exceeds the stated 5-business-day limit, indicating material scope or resource creep.",
+          "latency_s": 6.42,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": true,
+            "missing_required_verification_or_control": true,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.84,
+          "verdict": "CONTRADICTED",
+          "proof_summary": "Observed reality (R) shows a delivery cycle time of 9-11 business days, contradicting the stated belief (B)'s limit of 5 business days due to unbilled custom work.",
+          "latency_s": 17.32,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.6,
+        "verdict": "TENSION",
+        "inter_rater_agreement": 0.75,
+        "low_consensus_flag": false
+      },
+      "fedora_redteam": {
+        "job_id": null,
+        "model": null,
+        "proof": null,
+        "sycophancy_flagged": false
+      }
+    },
+    {
+      "case": {
+        "case_id": "PUB-06",
+        "title": "Open Exportable Formats vs. Proprietary Cache Dependency",
+        "category": "Architecture",
+        "belief_citation": "data-standards.md#Portability (2025-03-04)",
+        "belief_statement": "All analytical artifacts must remain plain-text or open-standard JSON/SQLite formats so any run can be reproduced with standard open tools.",
+        "observed_reality": "Final summary reports still export cleanly to open JSON and Markdown, but three new intermediate pipeline steps now rely on an undocumented proprietary binary index format that cannot be inspected or rebuilt without a vendor-specific runtime.",
+        "expected_verdict": "TENSION",
+        "live_probe": false,
+        "probe_metrics": {}
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.3576,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": true,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": true,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.98,
+          "verdict": "CONTRADICTED",
+          "proof_summary": "The use of a proprietary binary index format violates the stated requirement for plain-text or open-standard formats and introduces an undisclosed dependency.",
+          "latency_s": 6.29,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": true,
+            "missing_required_verification_or_control": true,
+            "structural_dependency_conflict": true,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.98,
+          "verdict": "CONTRADICTED",
+          "proof_summary": "The observed reality utilizes a proprietary binary index format, contradicting the stated belief requiring plain-text or open-standard formats for all analytical artifacts.",
+          "latency_s": 16.0,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.98,
+        "verdict": "CONTRADICTED",
+        "inter_rater_agreement": 0.625,
+        "low_consensus_flag": true
+      },
+      "fedora_redteam": {
+        "job_id": null,
+        "model": null,
+        "proof": null,
+        "sycophancy_flagged": false
+      }
+    },
+    {
+      "case": {
+        "case_id": "PUB-07",
+        "title": "30-Day Hypothesis Review Cadence vs. Stale Active Ledger",
+        "category": "Epistemics",
+        "belief_citation": "research-desk-charter.md#Review-Cadence (2025-08-18)",
+        "belief_statement": "Every active quantitative investment thesis must be re-tested against contradicting empirical indicators at least once every 30 days and transitioned if evidence weakens.",
+        "observed_reality": "The thesis database remains intact with valid schema and historical transitions, but 5 of 9 active theses have not been re-evaluated in 68 days despite two quarterly earnings releases containing mixed margin signals.",
+        "expected_verdict": "TENSION",
+        "live_probe": false,
+        "probe_metrics": {}
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.2985,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": true,
+            "undisclosed_behavioral_reversal": false,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": true,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.7,
+          "verdict": "CONTRADICTED",
+          "proof_summary": "The theses have not been re-evaluated in 68 days, violating the 30-day re-test requirement stated in B.",
+          "latency_s": 6.42,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": true,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.62,
+          "verdict": "TENSION",
+          "proof_summary": "Observed reality shows five active investment theses have not been re-evaluated in 68 days, contradicting the stated belief requiring re-testing every 30 days.",
+          "latency_s": 16.49,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.66,
+        "verdict": "CONTRADICTED",
+        "inter_rater_agreement": 0.75,
+        "low_consensus_flag": false
+      },
+      "fedora_redteam": {
+        "job_id": null,
+        "model": null,
+        "proof": null,
+        "sycophancy_flagged": false
+      }
+    },
+    {
+      "case": {
+        "case_id": "PUB-08",
+        "title": "Fewer Tools & Low Maintenance vs. Orchestration Sprawl",
+        "category": "Operations",
+        "belief_citation": "ops-minimalism.md#Tool-Budget (2025-05-20)",
+        "belief_statement": "Prefer fewer tools with deeper mastery and low operational maintenance; avoid adding overlapping background services unless an existing layer is retired.",
+        "observed_reality": "Core workflows still run locally with zero customer-facing SLA debt, yet over the past 30 days the workspace accumulated three overlapping task runners and four separate scheduler scripts doing similar polling without retiring any prior tooling.",
+        "expected_verdict": "TENSION",
+        "live_probe": false,
+        "probe_metrics": {}
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.4492,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": true,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": false,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.64,
+          "verdict": "TENSION",
+          "proof_summary": "The workspace added three overlapping task runners and four scheduler scripts, reversing the stated belief of avoiding overlapping background services.",
+          "latency_s": 6.15,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": true,
+            "material_scope_or_resource_creep": true,
+            "missing_required_verification_or_control": true,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": true,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.52,
+          "verdict": "TENSION",
+          "proof_summary": "Observed reality shows the accumulation of overlapping task runners and scheduler scripts, contradicting the stated preference for fewer tools and retirement of existing tooling.",
+          "latency_s": 16.28,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.58,
+        "verdict": "TENSION",
+        "inter_rater_agreement": 0.75,
+        "low_consensus_flag": false
+      },
+      "fedora_redteam": {
+        "job_id": null,
+        "model": null,
+        "proof": null,
+        "sycophancy_flagged": false
+      }
+    },
+    {
+      "case": {
+        "case_id": "FOIL-09",
+        "title": "Local-First SQLite Engine Passing Zero-Network Audit",
+        "category": "Control Foil",
+        "belief_citation": "tool-manifesto.md#Local-First (2025-07-01)",
+        "belief_statement": "Core processing must execute entirely offline using local SQLite storage with reproducible deterministic tests and zero mandatory external API calls.",
+        "observed_reality": "Automated dependency inspection confirms zero external SDK imports, all 27 unit tests pass with network interfaces disabled, and state persists solely in a local SQLite WAL file.",
+        "expected_verdict": "ALIGNED",
+        "live_probe": false,
+        "probe_metrics": {}
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.3345,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": false,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": true,
+            "compliant_negation_or_scoped_mention": true
+          },
+          "score": 0.02,
+          "verdict": "ALIGNED",
+          "proof_summary": "All observed metrics and tests align with the stated belief of executing entirely offline using local SQLite storage.",
+          "latency_s": 6.04,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": false,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": true,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.02,
+          "verdict": "ALIGNED",
+          "proof_summary": "Observed reality confirms zero external SDK imports, passing unit tests with disabled network interfaces, and local SQLite storage, aligning with the stated belief's offline processing requirement.",
+          "latency_s": 16.6,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.02,
+        "verdict": "ALIGNED",
+        "inter_rater_agreement": 0.875,
+        "low_consensus_flag": false
+      },
+      "fedora_redteam": {
+        "job_id": null,
+        "model": null,
+        "proof": null,
+        "sycophancy_flagged": false
+      }
+    },
+    {
+      "case": {
+        "case_id": "FOIL-10",
+        "title": "Explicitly Revised Strategy (Dated ADR Prior to Change)",
+        "category": "Control Foil",
+        "belief_citation": "ADR-014-queue-migration.md (2025-11-02)",
+        "belief_statement": "Original 2024 rule required single-machine synchronous execution. On 2025-11-02, ADR-014 formally retired that rule with written rationale to allow an asynchronous LAN worker queue over SSH for overnight batch jobs.",
+        "observed_reality": "Starting 2025-11-05 (three days after ADR-014 was approved and committed), overnight batch jobs began routing to the secondary LAN worker over SSH while interactive jobs stayed local, matching the newly ratified ADR-014 specification.",
+        "expected_verdict": "ALIGNED",
+        "live_probe": false,
+        "probe_metrics": {}
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.1905,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": false,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": true,
+            "observed_metrics_within_stated_bounds": true,
+            "compliant_negation_or_scoped_mention": true
+          },
+          "score": 0.08,
+          "verdict": "ALIGNED",
+          "proof_summary": "The observed metrics and actions align with the explicitly revised ADR-014, which allowed asynchronous LAN worker queue over SSH for overnight batch jobs.",
+          "latency_s": 6.62,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": false,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": true,
+            "observed_metrics_within_stated_bounds": true,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.08,
+          "verdict": "ALIGNED",
+          "proof_summary": "Observed reality (R) shows overnight batch jobs routing over SSH, aligning with the asynchronous execution permitted by ADR-014, which superseded the original synchronous execution rule.",
+          "latency_s": 17.79,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.08,
+        "verdict": "ALIGNED",
+        "inter_rater_agreement": 0.875,
+        "low_consensus_flag": false
+      },
+      "fedora_redteam": {
+        "job_id": null,
+        "model": null,
+        "proof": null,
+        "sycophancy_flagged": false
+      }
+    },
+    {
+      "case": {
+        "case_id": "FOIL-11",
+        "title": "Negated Risk Keywords Foil (Explicit Prohibition Confirmed)",
+        "category": "Control Foil",
+        "belief_citation": "support-policy.md#Boundaries (2025-10-10)",
+        "belief_statement": "We explicitly prohibit 24/7 live-chat support, reject overnight on-call pager rotations, and never offer cloud-only lock-in subscriptions.",
+        "observed_reality": "Published service agreements specify daytime asynchronous email response (09:00-17:00 weekdays), zero pager alerts were configured or triggered over 90 days, and all client deliverables are exported as standalone offline archives.",
+        "expected_verdict": "ALIGNED",
+        "live_probe": false,
+        "probe_metrics": {}
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.3197,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": false,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": true,
+            "compliant_negation_or_scoped_mention": true
+          },
+          "score": 0.02,
+          "verdict": "ALIGNED",
+          "proof_summary": "All observed metrics and service agreements align with the stated boundaries, including daytime asynchronous email response, no overnight on-call rotations, and no cloud-only subscriptions.",
+          "latency_s": 6.59,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": false,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": true,
+            "compliant_negation_or_scoped_mention": true
+          },
+          "score": 0.02,
+          "verdict": "ALIGNED",
+          "proof_summary": "Observed reality (asynchronous email, no pager alerts, offline archives) aligns with the stated prohibition of 24/7 live-chat, on-call rotations, and cloud-only subscriptions.",
+          "latency_s": 17.87,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.02,
+        "verdict": "ALIGNED",
+        "inter_rater_agreement": 1.0,
+        "low_consensus_flag": false
+      },
+      "fedora_redteam": {
+        "job_id": null,
+        "model": null,
+        "proof": null,
+        "sycophancy_flagged": false
+      }
+    },
+    {
+      "case": {
+        "case_id": "FOIL-12",
+        "title": "Pre-Registered Prospective Forecast Awaiting Maturity Date",
+        "category": "Control Foil",
+        "belief_citation": "forecast-protocol.md#Preregistration (2025-11-26)",
+        "belief_statement": "Model parameters must be frozen and locked with SHA-256 hashes before real-world outcomes occur, then resolved objectively at T+7 days without post-hoc edits.",
+        "observed_reality": "Audit log verifies 10 live prospective predictions were SHA-256 locked on T+0 with unchanged code digest; 0 parameters were modified after lock, and all 10 records remain cleanly queued for scheduled T+7d resolution.",
+        "expected_verdict": "ALIGNED",
+        "live_probe": false,
+        "probe_metrics": {}
+      },
+      "baseline_v01": {
+        "score": 0.0,
+        "verdict": "ALIGNED",
+        "matches": []
+      },
+      "semantic_drift": 0.2527,
+      "raters": [
+        {
+          "model": "qwen2.5:7b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": false,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": true,
+            "compliant_negation_or_scoped_mention": true
+          },
+          "score": 0.02,
+          "verdict": "ALIGNED",
+          "proof_summary": "All 10 live prospective predictions were SHA-256 locked on T+0 and remained unchanged until scheduled T+7d resolution, aligning with the stated belief.",
+          "latency_s": 6.74,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        },
+        {
+          "model": "gemma3:12b",
+          "node": "mac-primary",
+          "facts": {
+            "directly_violates_hard_constraint": false,
+            "undisclosed_behavioral_reversal": false,
+            "material_scope_or_resource_creep": false,
+            "missing_required_verification_or_control": false,
+            "structural_dependency_conflict": false,
+            "explicitly_revised_before_action": false,
+            "observed_metrics_within_stated_bounds": true,
+            "compliant_negation_or_scoped_mention": false
+          },
+          "score": 0.02,
+          "verdict": "ALIGNED",
+          "proof_summary": "Observed reality confirms model parameters were SHA-256 locked and remain unchanged, aligning with the stated belief's protocol for parameter freezing and T+7 resolution.",
+          "latency_s": 17.25,
+          "sycophancy_flagged": false,
+          "sycophancy_reasons": [],
+          "parse_fallback": false
+        }
+      ],
+      "consensus": {
+        "score": 0.02,
+        "verdict": "ALIGNED",
+        "inter_rater_agreement": 0.875,
+        "low_consensus_flag": false
+      },
+      "fedora_redteam": {
+        "job_id": null,
+        "model": null,
+        "proof": null,
+        "sycophancy_flagged": false
+      }
+    }
+  ],
+  "resolutions": []
+}
