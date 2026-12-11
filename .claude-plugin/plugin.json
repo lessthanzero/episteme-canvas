@@ -1,0 +1,6 @@
+{
+  "name": "epistemic-contradiction-audit",
+  "version": "0.3.0",
+  "description": "Score belief vs reality contradiction facts and scan audit prose for sycophancy.",
+  "author": "Alexander Katin"
+}

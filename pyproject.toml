@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "episteme-canvas"
+version = "0.3.0"
+description = "Belief vs reality epistemic drift engine and MCP tools"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Alexander Katin" }]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["episteme_engine*"]
+exclude = ["episteme_engine.personal_probes*", "tests*"]
+
+[project.scripts]
+episteme-mcp = "episteme_engine.mcp_server:run_stdio"
