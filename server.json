@@ -1,0 +1,22 @@
+{
+  "name": "io.github.lessthanzero/episteme-drift-mcp",
+  "description": "Read-only epistemic contradiction audit tools (BinaryAuditFacts scoring, sycophancy scan).",
+  "version": "0.3.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lessthanzero/episteme-canvas"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "episteme-canvas",
+      "version": "0.3.0",
+      "transport": {
+        "type": "stdio",
+        "command": "python3",
+        "args": ["-m", "episteme_engine.mcp_server"]
+      }
+    }
+  ]
+}
