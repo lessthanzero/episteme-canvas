@@ -1,11 +1,12 @@
 {
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.lessthanzero/episteme-drift-mcp",
   "description": "Read-only epistemic contradiction audit tools (BinaryAuditFacts scoring, sycophancy scan).",
   "version": "0.3.0",
   "license": "MIT",
   "repository": {
-    "type": "git",
-    "url": "https://github.com/lessthanzero/episteme-canvas"
+    "url": "https://github.com/lessthanzero/episteme-canvas",
+    "source": "github"
   },
   "packages": [
     {

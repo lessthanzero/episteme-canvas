@@ -1,5 +1,7 @@
 # Episteme Canvas
 
+mcp-name: io.github.lessthanzero/episteme-drift-mcp
+
 > **Human-Agent Epistemic Steering & Telemetry Canvas**  
 > Tactile multi-agent trajectory inspection, DAG branch rewind, and epistemic verification bounds (FWER control, blinded foils, and unicity verification) for high-stakes autonomous workflows.
 
